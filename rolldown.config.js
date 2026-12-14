@@ -21,6 +21,10 @@ const iife = {
 
 export default [{
     input,
+    experimental: {
+        // Don't mark where the code of each module starts with its source path.
+        attachDebugInfo: "none"
+    },
     output: [{
         file: "dist/pagelock.esm.js",
         format: "esm",
