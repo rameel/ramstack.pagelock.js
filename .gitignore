@@ -4,3 +4,6 @@ node_modules/
 .vscode/
 .vs/
 dist/
+test-results/
+playwright-report/
+blob-report/

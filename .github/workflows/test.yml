@@ -1,5 +1,4 @@
-name: Build
-
+name: Build & Test
 on:
   pull_request:
     branches: [main]
@@ -11,9 +10,12 @@ permissions:
 jobs:
   main:
     if: ${{ !github.event.pull_request.draft }}
-    name: 'Build'
+    name: 'Build & Test'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001:1001 # Run as non-root user for security
 
     steps:
       - name: Checkout
@@ -38,3 +40,8 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Test
+        run: pnpm test
+        env:
+          CI: true
